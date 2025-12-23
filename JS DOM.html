@@ -1,0 +1,148 @@
+<!Doctype html>
+<html>
+    <head>
+        <title>Sample</title>
+    </head>
+    <body>
+        <!--getElementById-->
+        <p id="i1">Welcome</p> 
+        
+        <!--getElementsByTagName-->
+        <h1>H</h1>
+        <h1>He</h1>
+        <h1>Hel</h1>
+
+        <!--getElementsByClassName-->
+        <h1 class="msg">H</h1>
+        <h1 class="msg">He</h1>
+        <h1 class="msg">Hel</h1>
+        <div id="i2">
+            <h1 class="msg">Hello</h1>
+             <h1 class="msg">Hi</h1>
+        </div>
+
+        <!--getElementsByName-->
+        <input type="radio" name="lang" value="js">  
+        <input type="radio" name="lang" value="html">
+
+        <!--Traversing Elements-->
+        <div class="title">
+            <p>0</p>
+            <p class="text">1</p>
+            <p>2</p>
+            <p>3</p>
+        </div>
+
+        <ul id="menu">
+            <li>Home</li>
+            <li style="display: none;">About</li>
+        </ul>
+
+        <p id="p1">Welcome</p>
+        <p id="p2">Hello</p>
+        <p id="p3">Welcome</p>
+
+        <input type="text" id="user" name="username" placeholder="Name">
+        <input type="text" id="user1" name="username" style="background-color: aliceblue; font-size: 20px;">
+        
+        <script>
+            let x=document.getElementById("i1");
+            console.log(x);
+
+            let y=document.getElementsByName("lang");
+            console.log(y);
+
+            let z=document.getElementsByTagName("h1");
+            console.log(z);
+
+            let a=document.getElementsByClassName("msg");
+            console.log(a);
+
+            const x1=document.getElementById("i2");
+            let b=x1.getElementsByClassName("msg");
+            console.log(b);
+
+            let c=document.querySelector(".msg");
+            console.log(c);
+
+            let d=document.querySelectorAll(".msg");
+            console.log(d);
+
+            let txt=document.querySelector(".text");
+            console.log(txt.parentNode);
+
+            let txt1=document.querySelector(".title");
+            console.log(txt1.firstChild);
+            console.log(txt1.firstElementChild);
+            console.log(txt1.lastElementChild);
+            console.log(txt1.childNodes);
+
+            let s=document.querySelector(".text");
+            console.log(s.previousElementSibling);
+            console.log(s.nextElementSibling);
+
+            let p=document.createElement("div");
+            p.id="div1";
+            p.innerHTML="<p>Welcome</p>";
+            console.log(p);
+
+            let m=document.getElementById("menu");
+            let list=document.createElement("li");
+            list.innerHTML="Contact";
+            m.appendChild(list);
+
+            console.log(m.textContent);
+            console.log(m.innerText);
+            
+            let n=document.getElementById("p1");
+            n.textContent="Hello";
+
+            let q=document.getElementById("p2");
+            q.innerHTML="<h1>Hello!</h1>"
+
+            m.prepend("History");
+            m.append("Feedback");
+            m.after("Feedback");
+            m.insertAdjacentHTML("beforeend","<li>Address</li>");
+
+            let r=document.getElementById("p3");
+            let r1=document.createElement("p");
+            r1.innerHTML="Good morning"
+            r.parentNode.replaceChild(r1,r);
+
+            let newNode=m.cloneNode(false);
+            console.log(newNode);
+
+            let t=m.removeChild(m.lastElementChild);
+            console.log(t);
+
+            //let t1=m.removeChild(m.firstElementChild);
+            //console.log(t1);
+
+            let parent=document.body;
+            let p2=document.getElementById("p2");
+            console.log(p2);
+            let newNode1=document.createElement("p");
+            newNode1.innerHTML="Good bye";
+            parent.insertBefore(newNode1,p2);
+
+            let g=document.getElementById("user");
+            console.log(g.attributes);
+            console.log(g.getAttribute("type"));
+            g.setAttribute("Placeholder","Name");
+            console.log(g);
+            console.log(g.hasAttribute("class"));
+            g.removeAttribute("Placeholder");
+            console.log(g);
+
+            let o=document.getElementById("user1");
+            console.log(o.style);
+            o.style.padding="30px";
+
+            o.style.cssText="width:500px";
+            console.log(o)
+
+
+        </script>
+    </body>
+</html>
